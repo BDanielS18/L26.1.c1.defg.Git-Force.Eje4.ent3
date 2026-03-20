@@ -16,6 +16,7 @@ export default class Cl_mRegistro {
   private cntHombres: number;
   private mayorEdad: number = 0;
   private sexoMayorEdad: string = "";
+  private acPesos: number = 0;
 
   // Cuando abrimos la oficina (el Constructor), ponemos los contadores en cero.
   constructor() {
@@ -49,12 +50,12 @@ export default class Cl_mRegistro {
   // Esta es la función principal. Le pasamos una "tarjeta" de persona (p)
   // y el Contador hace sus matemáticas.
   procesarPersona(p: Cl_mPersona): void {
-    // Si en la tarjeta dice que el sexo es "M" (Mujer), le suma 1 a su libreta de mujeres.
-    if (p.sexo === "M") {
+    // Si en la tarjeta dice que el sexo es "F" (Mujer), le suma 1 a su libreta de mujeres.
+    if (p.sexo === "Femenino") {
       this.cntMujeres ++;
     }
-    // Si el sexo es "H" (Hombre), le suma 1 a la libreta de hombres.
-    if (p.sexo === "H") {
+      // Si el sexo es "M" (Hombre), le suma 1 a la libreta de hombres.
+    if (p.sexo === "Masculino") {
       this.cntHombres ++;
     }
     
@@ -64,11 +65,17 @@ export default class Cl_mRegistro {
       this.mayorEdad = p.edad;
       this.sexoMayorEdad = p.sexo;
     }
+
+    // Acumulamos el peso de la persona nueva en la variable "acPesos".
+    this.acPesos += p.peso;
   }
 
   // Si alguien pregunta "¿Cuántas personas en total han venido?", 
   // el Contador suma a los hombres y a las mujeres y da el resultado.
   totalPersonas(): number {
     return (this.cntMujeres + this.cntHombres);
+  }
+  promedioPesos(): number {
+    return this.acPesos / this.totalPersonas();
   }
 }
